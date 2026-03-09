@@ -1,0 +1,70 @@
+{
+  "name": "tsv-preview-vscode",
+  "displayName": "TSV Preview",
+  "description": "Read-only TSV preview for VS Code",
+  "version": "0.0.1",
+  "publisher": "csyu",
+  "license": "MIT",
+  "homepage": "https://github.com/texiwustion/tsv-preview-vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/texiwustion/tsv-preview-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/texiwustion/tsv-preview-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Data Science",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "tsv",
+    "table",
+    "preview",
+    "tab-separated-values",
+    "data"
+  ],
+  "activationEvents": [
+    "onCustomEditor:tsvPreview.editor"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "tsvPreview.editor",
+        "displayName": "TSV Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.tsv"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "check": "tsc --noEmit",
+    "coverage": "vitest run --coverage",
+    "release:check": "pnpm check && pnpm test && pnpm build && node scripts/release-check.mjs",
+    "release:check:strict": "pnpm check && pnpm test && pnpm build && node scripts/release-check.mjs --strict",
+    "release:export-public": "node scripts/export-public-repo.mjs",
+    "release:package": "pnpm release:check && vsce package",
+    "release:publish": "pnpm release:check:strict && vsce publish",
+    "test": "vitest run --coverage",
+    "vscode:prepublish": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@types/vscode": "^1.100.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.25.9",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

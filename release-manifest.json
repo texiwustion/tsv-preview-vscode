@@ -1,0 +1,39 @@
+{
+  "internalPathPrefixes": [
+    ".claude/",
+    ".specstory/",
+    "coverage/",
+    "docs/",
+    "test/"
+  ],
+  "internalFilePaths": [
+    "CLAUDE.md",
+    "REQUIREMENTS.md",
+    "SETUP-AND-SOP.md"
+  ],
+  "publicRepositoryPaths": [
+    ".gitignore",
+    ".vscodeignore",
+    "CHANGELOG.md",
+    "LICENSE",
+    "PUBLISHING.md",
+    "README.md",
+    "esbuild.config.mjs",
+    "package.json",
+    "pnpm-lock.yaml",
+    "release-manifest.json",
+    "scripts",
+    "src",
+    "tsconfig.json",
+    "vitest.config.ts"
+  ],
+  "invalidPublishers": [
+    "",
+    "local",
+    "your-publisher-id"
+  ],
+  "placeholderUrlFragments": [
+    "your-site.example.com",
+    "your-username"
+  ]
+}
